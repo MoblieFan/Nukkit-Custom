@@ -10,7 +10,7 @@
 
 ## ✨ Key Features
 
-* **Ultimate Cross-Version Protocol Support:** Native cross-version capability spanning from classic **MCPE 1.1.0** all the way to modern **Bedrock Edition 1.26.62**.
+* **Ultimate Cross-Version Protocol Support:** Native cross-version capability spanning from classic **MCBE 1.4** all the way to modern **Bedrock Edition 1.26.62**.
 * **Modern Java Ecosystem:** Built and optimized specifically for **Java 21+**. Lower Java versions are strictly deprecated for maximum performance and thread handling.
 * **Minimalist & Secure Core:** Unnecessary legacy core commands have been stripped for security and streamlined administration. Only essential administrative built-ins remain (`/op`, `/version`, `/stop`).
 * **High-Load Stability:** Refactored internal architecture designed to maintain a stable 20 TPS under heavy player concurrency.
