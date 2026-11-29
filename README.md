@@ -2,7 +2,7 @@
 
 ![License: LGPLv3](https://img.shields.io/badge/License-LGPLv3-blue.svg)
 ![Java: 21+](https://img.shields.io/badge/Java-21%2B-orange.svg)
-![Protocol Support](https://img.shields.io/badge/Bedrock-1.1.0%20--%201.26.62-brightgreen.svg)
+![Protocol Support](https://img.shields.io/badge/Bedrock-1.4.0%20--%201.26.62-brightgreen.svg)
 
 **Custom-Nukkit** is a high-performance, heavily modified server core for Minecraft: Pocket Edition / Bedrock Edition. Built as a custom fork of [Nukkit-MOT](https://github.com/MemoriesOfTime/Nukkit-MOT), it focuses on extreme optimization, modernized runtime environments, and seamless multi-version connectivity.
 
