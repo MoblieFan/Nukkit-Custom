@@ -1,0 +1,125 @@
+package cn.nukkit.block;
+
+import cn.nukkit.Player;
+import cn.nukkit.item.Item;
+import cn.nukkit.item.ItemBlock;
+import cn.nukkit.level.Level;
+import cn.nukkit.math.AxisAlignedBB;
+import cn.nukkit.math.BlockFace;
+import cn.nukkit.math.SimpleAxisAlignedBB;
+import cn.nukkit.utils.BlockColor;
+
+/**
+ * Created on 2015/11/22 by CreeperFace.
+ * Package cn.nukkit.block in project Nukkit .
+ */
+public class BlockDaylightDetector extends BlockTransparentMeta {
+
+    public BlockDaylightDetector() {
+        this(0);
+    }
+
+    public BlockDaylightDetector(int meta) {
+        super(meta);
+    }
+
+
+    @Override
+    public int getId() {
+        return DAYLIGHT_DETECTOR;
+    }
+
+    @Override
+    public String getName() {
+        return "Daylight Detector";
+    }
+
+    @Override
+    public double getHardness() {
+        return 0.2;
+    }
+
+    @Override
+    public WaterloggingType getWaterloggingType() {
+        return WaterloggingType.WHEN_PLACED_IN_WATER;
+    }
+
+    @Override
+    public BlockColor getColor() {
+        return BlockColor.WOOD_BLOCK_COLOR;
+    }
+
+    @Override
+    public boolean canBeActivated() {
+        return true;
+    }
+
+    @Override
+    public boolean onActivate(Item item, Player player) {
+        this.getLevel().setBlock(this, Block.get(DAYLIGHT_DETECTOR_INVERTED));
+        return true;
+    }
+
+    @Override
+    public Item toItem() {
+        return new ItemBlock(this, 0);
+    }
+
+    @Override
+    public boolean isSolid() {
+        return false;
+    }
+
+    @Override
+    public double getMaxY() {
+        return this.y + 0.625;
+    }
+    
+    @Override
+    public boolean isPowerSource() {
+        return true;
+    }
+    
+    @Override
+    public int getWeakPower(BlockFace face) {
+        return this.level.isAnimalSpawningAllowedByTime() ? 15 : 0;
+    }
+
+    @Override
+    public int onUpdate(int type) {
+        if (type == Level.BLOCK_UPDATE_NORMAL || type == Level.BLOCK_UPDATE_SCHEDULED) {
+            if (type == Level.BLOCK_UPDATE_SCHEDULED) {
+                this.level.updateAroundRedstone(this, null);
+            }
+            this.level.scheduleUpdate(this, 20);
+        }
+        return 0;
+    }
+
+    @Override
+    public boolean place(Item item, Block block, Block target, BlockFace face,
+                         double fx, double fy, double fz, Player player) {
+        if (this.level.setBlock(this, this, true, true)) {
+            this.level.scheduleUpdate(this, 20);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean canBePushed() {
+        return false;
+    }
+
+    @Override
+    protected AxisAlignedBB recalculateBoundingBox() {
+        return new SimpleAxisAlignedBB(
+                this.x,
+                this.y,
+                this.z,
+                this.x + 1,
+                this.y + 0.625,
+                this.z + 1
+        );
+    }
+}
