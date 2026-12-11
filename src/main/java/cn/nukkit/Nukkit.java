@@ -39,7 +39,7 @@ import static cn.nukkit.utils.Utils.dynamic;
 @Log4j2
 public class Nukkit {
 
-    public static final String NUKKIT = "Custom-Nukkit";
+    public static final String NUKKIT = "Kitsune";
     public static final String AUTHOR = "https://github.com/lt-name";
     public static final String BRANCH = "master";
     public static final String CONVERTOR_JAR = "https://github.com/mobliefan";
